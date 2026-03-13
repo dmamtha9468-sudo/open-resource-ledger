@@ -22,46 +22,61 @@ function Login() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-blue-600 to-purple-700">
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-900 via-purple-900 to-blue-900 relative overflow-hidden">
 
-            <div className="bg-white p-10 rounded-xl shadow-xl w-96">
+            {/* glass background blobs */}
+            <div className="absolute w-72 h-72 bg-purple-500 opacity-30 rounded-full blur-3xl top-10 left-10"></div>
+            <div className="absolute w-72 h-72 bg-blue-500 opacity-30 rounded-full blur-3xl bottom-10 right-10"></div>
 
-                <h2 className="text-3xl font-bold text-center mb-6 text-purple-700">
-                    Login
+            {/* card */}
+            <div className="backdrop-blur-lg bg-white/10 border border-white/20 shadow-2xl rounded-2xl p-10 w-96 text-white z-10">
+
+                <h2 className="text-4xl font-bold text-center mb-2">
+                    Welcome Back
                 </h2>
 
-                <form onSubmit={handleLogin} className="flex flex-col gap-4">
+                <p className="text-center text-gray-300 mb-8">
+                    Login to continue your circular impact journey 🌱
+                </p>
 
-                    <input
-                        type="email"
-                        placeholder="Email"
-                        className="border p-3 rounded"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                    />
+                <form onSubmit={handleLogin} className="flex flex-col gap-5">
 
-                    <input
-                        type="password"
-                        placeholder="Password"
-                        className="border p-3 rounded"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                    />
+                    <div>
+                        <label className="text-sm text-gray-300">Email</label>
+                        <input
+                            type="email"
+                            placeholder="Enter your email"
+                            className="w-full mt-1 p-3 rounded-lg bg-white/20 border border-white/30 focus:outline-none focus:ring-2 focus:ring-purple-400 placeholder-gray-300"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                        />
+                    </div>
+
+                    <div>
+                        <label className="text-sm text-gray-300">Password</label>
+                        <input
+                            type="password"
+                            placeholder="Enter your password"
+                            className="w-full mt-1 p-3 rounded-lg bg-white/20 border border-white/30 focus:outline-none focus:ring-2 focus:ring-purple-400 placeholder-gray-300"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                    </div>
 
                     <button
                         type="submit"
-                        className="bg-purple-600 text-white p-3 rounded hover:bg-purple-700"
+                        className="mt-4 bg-gradient-to-r from-purple-500 to-blue-500 hover:scale-105 transition duration-300 p-3 rounded-lg font-semibold shadow-lg"
                     >
                         Login
                     </button>
 
                 </form>
 
-                <p className="mt-4 text-center">
-                    Don't have an account?{" "}
-                    <Link to="/signup" className="text-blue-600 font-semibold">
+                <p className="mt-6 text-center text-gray-300">
+                    Don’t have an account?{" "}
+                    <Link to="/signup" className="text-purple-300 font-semibold hover:underline">
                         Sign Up
                     </Link>
                 </p>
